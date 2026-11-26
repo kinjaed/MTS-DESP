@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DESP 2014/68/UE</title>
+<meta name="theme-color" content="#0f4c81">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="DESP">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{
+    --bg:#f3f1ec; --card:#ffffff; --ink:#1d2329; --muted:#6b737b; --line:#dcd8cf;
+    --accent:#0f4c81; --accent-ink:#ffffff; --warn:#a15c00; --warn-bg:#fff4e0;
+    --c-ns:#7a8691; --c-a43:#2e7d5b; --c-1:#3d7fb8; --c-2:#c58a12; --c-3:#d0611f; --c-4:#b3261e;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;font-size:16px;line-height:1.4}
+  header{position:sticky;top:0;z-index:20;box-shadow:0 2px 8px rgba(0,0,0,.18);background:var(--accent);color:var(--accent-ink);padding:18px 18px 16px;padding-top:max(18px,env(safe-area-inset-top))}
+  header h1{margin:0;font-size:22px;letter-spacing:.5px}
+  header p{margin:4px 0 0;font-size:13px;opacity:.85}
+  main{padding:14px;max-width:720px;margin:0 auto 40px;padding-bottom:84px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 14px 6px;margin-bottom:14px}
+  .card h2{margin:0 0 10px;font-size:13px;text-transform:uppercase;letter-spacing:.8px;color:var(--accent)}
+  label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  .field{margin-bottom:12px}
+  select,input{width:100%;font:inherit;font-size:16px;color:var(--ink);background:#fafaf8;border:1px solid var(--line);
+    border-radius:8px;padding:11px 12px;min-height:46px;-webkit-appearance:none;appearance:none}
+  select{background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);
+    background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;padding-right:34px}
+  select:focus,input:focus{outline:2px solid var(--accent);outline-offset:0;border-color:var(--accent)}
+  select:disabled{opacity:.55}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .unit{position:relative}
+  .unit input{padding-right:56px}
+  .unit span{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-size:14px;color:var(--muted)}
+  .hint{font-size:12.5px;color:var(--muted);margin-top:5px}
+  .calc{display:flex;justify-content:space-between;align-items:baseline;background:#f1f4f8;border-radius:8px;padding:10px 12px;margin-bottom:12px}
+  .calc b{font-size:18px}
+  .result-main{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+  .badge{border-radius:10px;padding:12px;color:#fff;text-align:center}
+  .badge small{display:block;font-size:11px;text-transform:uppercase;letter-spacing:.7px;opacity:.9}
+  .badge strong{display:block;font-size:30px;line-height:1.15;margin-top:4px}
+  .badge.cons{background:#38424c}
+  .ref{font-size:14px;margin-bottom:10px}
+  .ref b{color:var(--accent)}
+  .note{background:var(--warn-bg);color:var(--warn);border-radius:8px;padding:10px 12px;font-size:13px;margin-bottom:12px}
+  .mods{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:12px}
+  .mod{border:2px solid var(--accent);color:var(--accent);border-radius:8px;padding:6px 12px;font-weight:700}
+  .mods .empty{color:var(--muted);font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:14px;margin-bottom:10px}
+  td{border-top:1px solid var(--line);padding:8px 4px;vertical-align:top}
+  td:first-child{font-weight:700;color:var(--accent);white-space:nowrap;width:56px}
+  .grpdesc{font-size:12.5px;color:var(--muted);margin:-4px 0 12px}
+  footer{font-size:11.5px;color:var(--muted);text-align:center;padding:0 16px 24px}
+  header{display:grid;grid-template-columns:auto 1fr auto;align-items:center;column-gap:12px}
+  header h1{white-space:nowrap;font-size:clamp(17px,5.2vw,22px)}
+  header .sub{grid-column:1 / -1;margin:8px 0 0}
+  .htext{flex:1;min-width:0}
+  .logo{flex:none;background:#fff;border-radius:10px;padding:4px 8px;box-shadow:0 1px 4px rgba(0,0,0,.2);display:flex;align-items:center}
+  .logo img{height:30px;width:auto;display:block}
+  button.reset{flex:none;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(255,255,255,.45);
+    background:linear-gradient(145deg,#2a86d1,#0b3a66);color:#fff;display:flex;align-items:center;justify-content:center;
+    box-shadow:0 2px 6px rgba(0,0,0,.25);padding:0;cursor:pointer;-webkit-tap-highlight-color:transparent}
+  button.reset:active{transform:scale(.92)}
+  button.reset svg{transition:transform .5s ease}
+  button.reset.spin svg{transform:rotate(-360deg)}
+  #minibar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:#16212b;color:#fff;
+    display:flex;gap:10px;align-items:center;justify-content:center;padding:10px 14px;padding-bottom:max(10px,env(safe-area-inset-bottom));
+    box-shadow:0 -2px 10px rgba(0,0,0,.25);transform:translateY(0);transition:transform .3s ease;font-size:14px;cursor:pointer}
+  #minibar.hidden{transform:translateY(110%)}
+  #minibar .chip{display:flex;align-items:center;gap:8px}
+  #minibar .chip span{font-size:11px;text-transform:uppercase;letter-spacing:.6px;opacity:.8}
+  #minibar .chip b{border-radius:6px;padding:3px 10px;font-size:16px;min-width:44px;text-align:center}
+  #minibar .sep{width:1px;height:22px;background:rgba(255,255,255,.25)}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo"><img src="logo-mts.png" alt="MTS"></div>
+  <h1>DESP 2014/68/UE</h1>
+  <button class="reset" id="reset" type="button" aria-label="Réinitialiser" title="Réinitialiser">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true">
+      <g transform="translate(24,0) scale(-1,1)">
+      <path d="M17.6 6.6A8 8 0 1 0 20 12" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>
+      <path d="M20.6 3.2 L20.4 8.6 L15 8.2 Z" fill="currentColor" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/>
+      </g>
+    </svg>
+  </button>
+  <p class="sub">Catégories de risque, de construction et modules d'évaluation</p>
+</header>
+<main>
+  <section class="card">
+    <h2>Équipement</h2>
+    <div class="field"><label for="type">Type d'équipement (Art.4)</label><select id="type"></select></div>
+    <div class="field"><label for="etat">Fluide</label><select id="etat"></select></div>
+    <div class="field"><label for="groupe">Groupe (Art.13)</label><select id="groupe"></select></div>
+    <p class="grpdesc" id="grpdesc"></p>
+  </section>
+
+  <section class="card">
+    <h2>Caractéristiques</h2>
+    <div class="field"><label for="ts">Température (TS)</label><div class="unit"><input id="ts" inputmode="decimal" autocomplete="off"><span>°C</span></div></div>
+    <div class="row">
+      <div class="field"><label for="ps">Pression (PS)</label><div class="unit"><input id="ps" inputmode="decimal" autocomplete="off"><span>bar</span></div></div>
+      <div class="field"><label for="vdn" id="vdnLabel">Volume (V)</label><div class="unit"><input id="vdn" inputmode="decimal" autocomplete="off"><span id="vdnUnit">L</span></div></div>
+    </div>
+    <div class="calc"><span id="prodLabel">PS × V</span><b id="prod">—</b></div>
+    <div class="field"><label for="niveau">Évaluation niveau de risque</label><select id="niveau"></select>
+      <div class="hint" id="niveauHint"></div></div>
+    <div class="field"><label for="saq">Existence d'un système de qualité</label><select id="saq"></select></div>
+  </section>
+
+  <section class="card" id="resultats">
+    <h2>Résultat</h2>
+    <div id="out"></div>
+  </section>
+
+</main>
+<div id="minibar" role="status" aria-live="polite"></div>
+<footer>Calculs repris du classeur « DESP_2014-68-UE ». Outil d'aide à la décision : vérifier le classement au regard du texte de la Directive.</footer>
+
+<script src="desp.js"></script>
+<script>
+(function(){
+  "use strict";
+  var $ = function(id){ return document.getElementById(id); };
+  var DEF = {type:"3", etat:"1", groupe:"2", ts:"", ps:"", vdn:"", niveau:"Moyenne", saq:"2"};
+  var CAT_COLOR = {"NS":"var(--c-ns)","Art.4.3":"var(--c-a43)","I":"var(--c-1)","II":"var(--c-2)","III":"var(--c-3)","IV":"var(--c-4)"};
+
+  function fill(sel, items, keep){
+    var cur = keep != null ? String(keep) : sel.value;
+    sel.innerHTML = "";
+    items.forEach(function(it){
+      var o = document.createElement("option");
+      o.value = it.v; o.textContent = it.label; sel.appendChild(o);
+    });
+    if (items.some(function(it){ return String(it.v) === cur; })) sel.value = cur;
+    else sel.value = String(items[0].v);
+  }
+  function num(s){
+    if (s == null) return NaN;
+    s = String(s).trim().replace(/\s/g,"").replace(",",".");
+    if (s === "") return NaN;
+    return Number(s);
+  }
+  function fmt(n){
+    if (!isFinite(n)) return "—";
+    return n.toLocaleString("fr-FR",{maximumFractionDigits:3});
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];}); }
+
+  function load(){ return Object.assign({}, DEF); }
+
+  function cascade(){
+    var type = +$("type").value;
+    fill($("etat"), DESP.etats(type));
+    fill($("groupe"), DESP.groupes(type, +$("etat").value));
+    var tuy = type === 3;
+    $("vdnLabel").textContent = tuy ? "DN" : "Volume (V)";
+    $("vdnUnit").textContent = tuy ? "mm" : "L";
+    $("prodLabel").textContent = tuy ? "PS × DN" : "PS × V";
+    $("niveau").disabled = !tuy;
+    $("niveauHint").textContent = tuy ? "Sert à déterminer la catégorie de construction." : "Utilisé uniquement pour les tuyauteries (catégorie de construction).";
+  }
+
+  function render(){
+    var type = +$("type").value, etat = +$("etat").value, grp = +$("groupe").value;
+    var PS = num($("ps").value), V = num($("vdn").value), TS = num($("ts").value);
+    $("grpdesc").textContent = DESP.GROUPE_DESC[grp] || "";
+    var unit = type === 3 ? " bar.mm" : " bar.L";
+    $("prod").textContent = (isFinite(PS) && isFinite(V)) ? fmt(PS*V) + unit : "—";
+
+    if (!isFinite(PS) || !isFinite(V)) {
+      $("minibar").innerHTML = '<span>Saisir PS et ' + (type===3?"DN":"V") + '</span>';
+      watch(null);
+      $("out").innerHTML = '<p class="hint">Saisir la pression PS et le ' + (type===3?"DN":"volume V") + ' pour obtenir la catégorie.</p>';
+      return;
+    }
+    if (!isFinite(TS)) TS = 0;
+    var r = DESP.calculer({type:type, etat:etat, groupe:grp, TS:TS, PS:PS, VDN:V, niveau:$("niveau").value, saq:+$("saq").value});
+    var h = "";
+    h += '<div class="ref"><b>' + esc(r.tableau) + '</b> / ' + esc(r.reference) + '</div>';
+    h += '<div class="result-main">';
+    h += '<div class="badge" style="background:' + CAT_COLOR[r.categorie] + '"><small>Catégorie de risque</small><strong>' + esc(r.categorie) + '</strong></div>';
+    h += '<div class="badge cons"><small>Catégorie de construction</small><strong>' + esc(r.construction || "—") + '</strong></div>';
+    h += '</div>';
+    if (r.note) h += '<div class="note">' + esc(r.note) + '</div>';
+    h += '<label>Module' + (r.modules.length > 1 ? 's applicables' : ' applicable') + '</label>';
+    h += '<div class="mods">' + (r.modules.length ? r.modules.map(function(m){ return '<span class="mod">' + esc(m) + '</span>'; }).join("")
+         : '<span class="empty">Aucun module sans système de qualité pour cette catégorie.</span>') + '</div>';
+    if (r.detail.length) {
+      h += '<table>' + r.detail.map(function(d){ return '<tr><td>' + esc(d.m) + '</td><td>' + esc(d.d) + '</td></tr>'; }).join("") + '</table>';
+    }
+    $("out").innerHTML = h;
+    $("minibar").innerHTML =
+      '<div class="chip"><span>Risque</span><b style="background:' + CAT_COLOR[r.categorie] + '">' + esc(r.categorie) + '</b></div>' +
+      '<div class="sep"></div>' +
+      '<div class="chip"><span>Construction</span><b style="background:#38424c;border:1px solid rgba(255,255,255,.3)">' + esc(r.construction || "—") + '</b></div>';
+    watch(document.querySelector("#out .result-main"));
+  }
+
+  // Mini-bandeau : masqué (glissement vers le bas) quand les rectangles des catégories sont visibles
+  var io = null;
+  function setBar(hidden){ $("minibar").classList.toggle("hidden", hidden); }
+  function watch(el){
+    if (io) io.disconnect();
+    if (!el) { setBar(false); return; }
+    if (!("IntersectionObserver" in window)) { setBar(false); return; }
+    var top = document.querySelector("header").offsetHeight;
+    io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){ setBar(e.intersectionRatio >= 0.9); });
+    }, { rootMargin: "-" + top + "px 0px 0px 0px", threshold: [0, 0.5, 0.9, 1] });
+    io.observe(el);
+  }
+  $("minibar").addEventListener("click", function(){
+    var el = $("resultats"); var top = document.querySelector("header").offsetHeight;
+    window.scrollTo({ top: el.getBoundingClientRect().top + window.pageYOffset - top - 8, behavior: "smooth" });
+  });
+
+  function init(){
+    var s = load();
+    fill($("type"), DESP.TYPES, s.type);
+    fill($("etat"), DESP.etats(+s.type), s.etat);
+    fill($("groupe"), DESP.groupes(+s.type, +$("etat").value), s.groupe);
+    fill($("niveau"), DESP.NIVEAUX.map(function(n){ return {v:n, label:n}; }), s.niveau);
+    fill($("saq"), DESP.SAQ, s.saq);
+    $("ts").value = s.ts; $("ps").value = s.ps; $("vdn").value = s.vdn;
+    cascade(); render();
+  }
+
+  $("type").addEventListener("change", function(){ cascade(); render(); });
+  $("etat").addEventListener("change", function(){ fill($("groupe"), DESP.groupes(+$("type").value, +$("etat").value)); render(); });
+  ["groupe","niveau","saq"].forEach(function(id){ $(id).addEventListener("change", render); });
+  ["ts","ps","vdn"].forEach(function(id){ $(id).addEventListener("input", render); });
+  $("reset").addEventListener("click", function(){
+    var b = $("reset"); b.classList.remove("spin"); void b.offsetWidth; b.classList.add("spin");
+    setTimeout(function(){ b.classList.remove("spin"); }, 520);
+    init(); window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+  init();
+  // Hors ligne (version web / iPhone) : ignoré dans l'APK
+  if ("serviceWorker" in navigator && /^https?:/.test(location.protocol)) {
+    navigator.serviceWorker.register("sw.js").catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>

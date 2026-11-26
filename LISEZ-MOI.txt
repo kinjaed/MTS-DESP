@@ -1,0 +1,12 @@
+DESP 2014/68/UE - version iPhone (application web installable)
+
+1. Déposer le contenu de ce dossier sur un serveur web en HTTPS
+   (serveur de l'entreprise, GitHub Pages, Netlify...).
+2. Sur l'iPhone, ouvrir l'adresse dans Safari.
+3. Bouton Partager > « Sur l'écran d'accueil » > Ajouter.
+
+L'icône DESP apparaît sur l'écran d'accueil ; l'application s'ouvre en plein écran
+et fonctionne ensuite sans connexion.
+
+Mise à jour : modifier les fichiers sur le serveur et changer "desp-v1" en "desp-v2"
+dans sw.js pour que les iPhone récupèrent la nouvelle version.
